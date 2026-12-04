@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ECODOG" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/verde_claro</item>
+        <item name="colorOnPrimary">@color/verde_texto</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorSurface">@color/fondo</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:navigationBarColor">@color/tarjeta</item>
+    </style>
+</resources>

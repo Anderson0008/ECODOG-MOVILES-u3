@@ -1,0 +1,20 @@
+<resources>
+
+    <color name="fondo">#0F1A14</color>
+
+    <color name="tarjeta">#1B2A21</color>
+
+    <color name="verde_claro">#9DC96B</color>
+
+    <color name="verde_texto">#10200F</color>
+
+    <color name="texto_suave">#B7C7B0</color>
+
+    <!-- Nuevos -->
+    <color name="verde_oscuro">#254D31</color>
+
+    <color name="borde_suave">#2F4A36</color>
+
+    <color name="verde_transparente">#1F9DC96B</color>
+
+</resources>

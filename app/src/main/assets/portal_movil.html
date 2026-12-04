@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de ayuda ECODOG</title>
+  <style>
+    :root {
+      --fondo: #0F1A14;
+      --tarjeta: #1B2A21;
+      --verde: #9DC96B;
+      --texto: #E4EEDF;
+      --suave: #B7C7B0;
+      --borde: #2F4A36;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: system-ui, sans-serif;
+      font-size: 16px;            /* 16px o más evita zoom automático al enfocar un campo */
+      line-height: 1.5;
+    }
+    h1 { margin: 0 0 4px; font-family: serif; font-size: 28px; color: var(--verde); }
+    p.sub { margin: 0 0 20px; color: var(--suave); }
+    .tarjeta {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; }
+    input[type="text"], select {
+      width: 100%;
+      min-height: 48px;           /* área táctil mínima recomendada: 48 dp */
+      padding: 10px 12px;
+      font-size: 16px;
+      color: var(--texto);
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+    }
+    input[type="text"]:focus, select:focus { outline: 2px solid var(--verde); }
+    .fila-check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 8px; }
+    input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--verde); }
+    button {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #10200F;
+      background: var(--verde);
+      border: 0;
+      border-radius: 24px;
+      transition: transform .1s, background .2s;
+    }
+    button:active { transform: scale(.97); }
+    button.ok { background: #6FD08C; }
+    #respuesta { margin-top: 14px; min-height: 24px; font-weight: 600; color: var(--verde); }
+    #respuesta.error { color: #FF8A80; }
+    a { color: var(--verde); }
+    details { margin-top: 8px; }
+    summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+    summary::before { content: "▸"; margin-right: 10px; color: var(--verde); }
+    details[open] summary::before { content: "▾"; }
+    code { font-size: 12px; color: var(--suave); word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>Centro de ayuda</h1>
+  <p class="sub">Cuéntanos qué necesitas y te respondemos.</p>
+
+  <div class="tarjeta">
+    <!-- Control 1: campo de texto -->
+    <label for="nombre">Tu nombre</label>
+    <input type="text" id="nombre" placeholder="Ej: Laura Gómez" autocomplete="off">
+
+    <!-- Control 2: lista desplegable -->
+    <label for="tema">Tema de la consulta</label>
+    <select id="tema">
+      <option value="">Selecciona una opción</option>
+      <option value="pedido">Pedido de casa para perro</option>
+      <option value="donacion">Donación de material reciclable</option>
+      <option value="pagos">Pagos y facturación</option>
+      <option value="otro">Otro</option>
+    </select>
+
+    <!-- Control 3: casilla de verificación -->
+    <div class="fila-check">
+      <input type="checkbox" id="acepto">
+      <label for="acepto" style="margin:0; font-weight:400;">Acepto los términos de servicio</label>
+    </div>
+
+    <!-- Control 4: botón de acción con retroalimentación visual (JavaScript) -->
+    <button id="enviar" type="button">Enviar consulta</button>
+    <div id="respuesta" role="status"></div>
+  </div>
+
+  <div class="tarjeta">
+    <strong>Preguntas frecuentes</strong>
+    <details>
+      <summary>¿Qué materiales puedo donar?</summary>
+      Plástico, cartón, madera y tela limpios y secos.
+    </details>
+    <details>
+      <summary>¿Cuánto tarda un pedido?</summary>
+      Entre 5 y 8 días hábiles, según la talla de la casa.
+    </details>
+    <p>
+      Más información en
+      <a href="https://es.wikipedia.org/wiki/Reciclaje">Wikipedia: Reciclaje</a>
+      (este enlace se abre dentro de la app y sirve para probar el botón Atrás).
+    </p>
+  </div>
+
+  <div class="tarjeta">
+    <strong>Datos del motor (Prueba B)</strong>
+    <p><code id="ua"></code></p>
+  </div>
+
+  <script>
+    document.getElementById('ua').textContent = navigator.userAgent;
+
+    var boton = document.getElementById('enviar');
+    var respuesta = document.getElementById('respuesta');
+
+    boton.addEventListener('click', function () {
+      var nombre = document.getElementById('nombre').value.trim();
+      var tema = document.getElementById('tema').value;
+      var acepto = document.getElementById('acepto').checked;
+
+      respuesta.className = '';
+      boton.classList.remove('ok');
+
+      if (!nombre || !tema) {
+        respuesta.className = 'error';
+        respuesta.textContent = 'Completa tu nombre y el tema.';
+        return;
+      }
+      if (!acepto) {
+        respuesta.className = 'error';
+        respuesta.textContent = 'Debes aceptar los términos de servicio.';
+        return;
+      }
+
+      boton.classList.add('ok');
+      boton.textContent = '✔ Consulta enviada';
+      respuesta.textContent = 'Gracias, ' + nombre + '. Te responderemos pronto.';
+      setTimeout(function () {
+        boton.classList.remove('ok');
+        boton.textContent = 'Enviar consulta';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
