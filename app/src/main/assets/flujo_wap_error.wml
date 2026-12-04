@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN" "http://www.wapforum.org/DTD/wml_1.1.xml">
+<wml>
+  <card id="card1" title="ECODOG Inicio">
+    <p>Casas para perros hechas con material reciclado.</p>
+    <do type="accept" label="Elegir talla"><go href="#card2"/></do>
+  </card>
+  <card id="card2" title="Elegir talla">
+    <p>Talla disponible: Pequena, Mediana o Grande.
+    <do type="accept" label="Continuar"><go href="#card3"/></do>
+  </card>
+  <card id="card3" title="Confirmacion">
+    <p>Pedido listo. Un asesor te contactara.</p>
+    <do type="accept" label="Volver al inicio"><go href="#card1"/></do>
+  </card>
+</wml>
