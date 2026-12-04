@@ -92,6 +92,11 @@ fun PortalScreen() {
                     onClick = { webView?.loadUrl(URL_EXTERNA) },
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) { Text("URL externa") }
+
+                OutlinedButton(
+                    onClick = { webView?.loadUrl(URL_XHTML) },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) { Text("XHTML-MP") }
             }
 
             Text(

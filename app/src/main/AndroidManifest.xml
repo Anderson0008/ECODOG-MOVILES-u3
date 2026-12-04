@@ -38,6 +38,11 @@
             android:exported="false"
             android:label="Portal Integrado" />
 
+        <activity
+            android:name=".WapSimuladorActivity"
+            android:exported="false"
+            android:label="Simulador WAP" />
+
     </application>
 
 </manifest>

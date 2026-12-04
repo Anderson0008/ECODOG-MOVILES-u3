@@ -31,6 +31,8 @@ const val URL_LOCAL = "file:///android_asset/portal_movil.html"
 /** URL HTTPS real relacionada con el tema de la app (reciclaje). */
 const val URL_EXTERNA = "https://es.wikipedia.org/wiki/Reciclaje"
 
+const val URL_XHTML = "file:///android_asset/flujo_xhtml.xhtml"
+
 /** Colores de ECODOG para las pantallas hechas en Compose. */
 @Composable
 fun EcoTheme(content: @Composable () -> Unit) {
@@ -79,6 +81,11 @@ fun AccionesWeb() {
                     onClick = { context.startActivity(Intent(context, PortalActivity::class.java)) },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 ) { Text("Abrir Portal Integrado") }
+
+                OutlinedButton(
+                    onClick = { context.startActivity(Intent(context, WapSimuladorActivity::class.java)) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                ) { Text("Simulador WAP (WML)") }
 
                 // Prueba A: campo de texto nativo para comparar con el <input> del HTML
                 OutlinedTextField(
